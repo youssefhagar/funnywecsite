@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>جهاز كشف المخاصى</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial;
+      }
+
+      body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 500px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+      }
+
+      h1 {
+        margin-bottom: 20px;
+        font-size: 28px;
+      }
+
+      input {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        margin-top: 10px;
+        font-size: 16px;
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 15px;
+        width: 100%;
+        border: none;
+        border-radius: 10px;
+        background: #ffcc00;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+      }
+
+      .result {
+        margin-top: 30px;
+        font-size: 22px;
+        font-weight: bold;
+        min-height: 40px;
+      }
+
+      .loader {
+        margin-top: 20px;
+        display: none;
+      }
+
+      .spin {
+        width: 40px;
+        height: 40px;
+        border: 5px solid rgba(255, 255, 255, 0.2);
+        border-top: 5px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: auto;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 500px) {
+        h1 {
+          font-size: 22px;
+        }
+
+        .container {
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>🧠 جهاز كشف المخاصى</h1>
+
+      <p>اكتب اسمك واعرف النتيجة 😏</p>
+
+      <input id="name" placeholder="اكتب اسمك هنا باللغه العربيه" />
+
+      <button onclick="scan()">ابدأ الفحص</button>
+
+      <div class="loader">
+        <div class="spin"></div>
+        <p>جاري الفحص...</p>
+      </div>
+
+      <div class="result" id="result"></div>
+    </div>
+
+    <script>
+      function scan() {
+        let name = document.getElementById("name").value.trim();
+
+        let result = document.getElementById("result");
+        let loader = document.querySelector(".loader");
+
+        result.innerHTML = "";
+        loader.style.display = "block";
+
+        setTimeout(() => {
+          loader.style.display = "none";
+
+          if (name === "طه" || name === "سيف" || name === "ابراهيم") {
+            result.innerHTML = "🚨 تم اكتشاف مخاصى بنسبة 100% 😂😂";
+
+            confetti();
+          } else {
+            result.innerHTML = "✅ الشخص طبيعى... لكن تحت المراقبة 👀";
+          }
+        }, 2000);
+      }
+
+      function confetti() {
+        for (let i = 0; i < 50; i++) {
+          let c = document.createElement("div");
+
+          c.style.position = "fixed";
+          c.style.width = "10px";
+          c.style.height = "10px";
+          c.style.background = "hsl(" + Math.random() * 360 + "deg,100%,50%)";
+          c.style.top = "-10px";
+          c.style.left = Math.random() * window.innerWidth + "px";
+          c.style.opacity = "1";
+          c.style.transition = "2s";
+
+          document.body.appendChild(c);
+
+          setTimeout(() => {
+            c.style.top = window.innerHeight + "px";
+            c.style.opacity = "0";
+          }, 10);
+
+          setTimeout(() => {
+            c.remove();
+          }, 2000);
+        }
+      }
+    </script>
+  </body>
+</html>
